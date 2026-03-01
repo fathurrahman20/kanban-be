@@ -30,11 +30,24 @@ export class TasksService {
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} task`;
+    return this.tasks.find((task) => task.id === id && !task.isDeleted);
   }
 
-  update(id: number, updateTaskDto: UpdateTaskDto) {
-    return `This action updates a #${id} task`;
+  update(id: number, dto: UpdateTaskDto) {
+    const task = this.findOne(id);
+    if (task !== undefined) {
+      if (dto.status) {
+        task.status = dto.status;
+      }
+      if (dto.title) {
+        task.title = dto.title;
+      }
+      if (dto.description) {
+        task.description = dto.description;
+      }
+      task.updatedAt = Date.now();
+    }
+    return task;
   }
 
   remove(id: number) {
