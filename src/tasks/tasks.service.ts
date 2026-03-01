@@ -18,8 +18,11 @@ export class TasksService {
     },
   ];
 
-  create(createTaskDto: CreateTaskDto) {
-    return 'This action adds a new task';
+  create(dto: CreateTaskDto) {
+    const nextId = Math.max(...this.tasks.map((task) => task.id)) + 1;
+    const task = new Task(nextId, dto.title, dto.description);
+    this.tasks.push(task);
+    return this.tasks;
   }
 
   findAll() {
