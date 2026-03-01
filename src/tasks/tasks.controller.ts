@@ -55,7 +55,14 @@ export class TasksController {
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.tasksService.remove(+id);
+  remove(@Param('id', ParseIntPipe) id: number) {
+    const task = this.tasksService.remove(id);
+    if (!task) {
+      throw new NotFoundException(`Task with id ${id} not found`);
+    }
+    return {
+      success: true,
+      message: 'Successfully deleted',
+    };
   }
 }

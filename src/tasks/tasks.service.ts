@@ -51,6 +51,11 @@ export class TasksService {
   }
 
   remove(id: number) {
-    return `This action removes a #${id} task`;
+    const task = this.findOne(id);
+    if (task !== undefined) {
+      task.status = 'ARCHIVED';
+    }
+    console.log(task);
+    return task;
   }
 }
